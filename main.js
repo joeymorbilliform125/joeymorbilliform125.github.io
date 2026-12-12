@@ -23,6 +23,7 @@ function req(){if(!tick){tick=1;requestAnimationFrame(frame)}}
 
 function frame(){
   tick=0;
+  if(vw<=960){var y0=scrollY,dh0=document.documentElement.scrollHeight;if(bar)bar.style.width=(cl(y0/Math.max(1,dh0-vh),0,1)*100)+'%';if(nav)nav.classList.toggle('stuck',y0>30);return}
   var y=scrollY,dh=document.documentElement.scrollHeight,max=Math.max(1,dh-vh),prog=cl(y/max,0,1);
   var atEnd=y+vh>=dh-6;
   if(bar)bar.style.width=(prog*100)+'%';
@@ -128,6 +129,7 @@ if(toc.length){
 
 /* masked headline reveals (expo-out) */
 (function(){
+  if(innerWidth<=960)return;
   var hs=$$('h1,h2').filter(function(h){return!h.closest('.stm')&&!h.children.length&&h.textContent.trim().length>0});
   hs.forEach(function(h){
     var i=0,out='';h.textContent.trim().split(/\s+/).forEach(function(w){out+='<span class="mw" style="--i:'+(i++)+'"><span>'+w+'</span></span> '});

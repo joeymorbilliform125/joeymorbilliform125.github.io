@@ -439,3 +439,14 @@ a.tl{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
 .fm .er{padding:14px 18px;border:1px solid #ff6b6b;border-radius:12px;color:#ff9b9b;margin-top:10px}
 .fm button[disabled]{opacity:.6;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.mw>span{transform:none;transition:none}}
+
+/* mobile: no scroll animations, everything simply visible */
+@media(max-width:960px){
+ [data-s]{opacity:1!important;translate:none!important;scale:none!important;transform:none!important}
+ .stm .w{opacity:1!important}.stm{opacity:1!important}
+ .mw>span{transform:none!important;transition:none!important}
+ .ph{transform:none!important}
+ .btn:hover,.gp:hover,.row:hover,.ct-list a:hover{transform:none}
+ .hero [data-s]{opacity:1!important}
+}
+@media(max-width:960px){.story .st,.story .st.done,.story .st.on{opacity:1!important}.story .st .num{background:var(--lime);border-color:var(--lime);color:#10150a}}
