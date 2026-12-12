@@ -161,11 +161,12 @@ if(fm)fm.addEventListener('submit',function(e){
   var d=new FormData(fm),btn=$('button',fm),old=btn.innerHTML;
   var old2=$$('.ok,.er',fm);old2.forEach(function(n){n.remove()});
   btn.disabled=true;btn.textContent='Sending...';
-  var body={name:d.get('name'),email:d.get('email'),topic:d.get('type'),message:d.get('msg'),page:location.href,
-    _subject:'[SplitLedger] '+d.get('type')+' from '+d.get('name'),_replyto:d.get('email'),_template:'table',_captcha:'false',_honey:''};
+  var body={};d.forEach(function(v,k){body[k]=v});body.page=location.href;
+  var subj=fm.getAttribute('data-subject')||d.get('type');
+  body._subject='[SplitLedger] '+subj+' from '+d.get('name');body._replyto=d.get('email');body._template='table';body._captcha='false';body._honey='';
   fetch('https://formsubmit.co/ajax/splitledger.app@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
   .then(function(r){return r.json()}).then(function(r){
-    if(r.success==='true'||r.success===true){fm.reset();btn.disabled=false;btn.innerHTML=old;var o=document.createElement('div');o.className='ok';o.textContent='Thank you, '+body.name+'! Your message reached us. We will reply to '+body.email+' soon.';fm.appendChild(o)}
+    if(r.success==='true'||r.success===true){fm.reset();btn.disabled=false;btn.innerHTML=old;var o=document.createElement('div');o.className='ok';o.textContent='Thank you, '+body.name+'! Your request reached us. We will reply to '+body.email+' soon.';fm.appendChild(o)}
     else throw 0;
   }).catch(function(){
     btn.disabled=false;btn.innerHTML=old;var o=document.createElement('div');o.className='er';
@@ -173,6 +174,14 @@ if(fm)fm.addEventListener('submit',function(e){
   });
 });
 
+
+/* launch countdown */
+(function(){var b=document.querySelectorAll('.cdb');if(!b.length)return;
+function t(){b.forEach(function(el){var T=new Date(el.getAttribute('data-target')).getTime(),n=Math.max(0,T-Date.now()),
+v={d:Math.floor(n/864e5),h:Math.floor(n%864e5/36e5),m:Math.floor(n%36e5/6e4),s:Math.floor(n%6e4/1e3)};
+for(var k in v){var e=el.querySelector('[data-u='+k+']');if(e)e.textContent=String(v[k]).padStart(2,'0')}
+if(n===0){var h=el.parentNode.querySelector('h2');if(h)h.textContent='SplitLedger is launching on Google Play very soon'}})}
+t();setInterval(t,1000)})();
 addEventListener('scroll',req,{passive:true});addEventListener('resize',onResize);
 addEventListener('load',req);req();setTimeout(req,300);
 })();
