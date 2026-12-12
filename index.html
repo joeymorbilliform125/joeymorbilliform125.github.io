@@ -2,68 +2,458 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SplitLedger | Shared expense tracker for roommates | Coming soon on Google Play</title>
-<meta name="description" content="SplitLedger is a shared expense tracker for roommates, families and friends. Log bills, split fairly, share a view-only link and get a monthly settlement email. Demo available now, coming soon on Google Play.">
-<meta name="theme-color" content="#0d100a">
-<meta property="og:title" content="SplitLedger | Shared expense tracker for roommates | Coming soon on Google Play">
-<meta property="og:description" content="SplitLedger is a shared expense tracker for roommates, families and friends. Log bills, split fairly, share a view-only link and get a monthly settlement email. Demo available now, coming soon on Google Play.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenTV-Cast - Open-Source AirPlay Receiver for Android TV and Google TV</title>
+<meta name="description" content="Download OpenTV-Cast, an open-source AirPlay receiver for Android TV and Google TV. Mirror from iPhone, iPad or Mac to your TV wirelessly.">
+<meta name="keywords" content="OpenTV-Cast, AirPlay receiver, Android TV, Google TV, screen mirroring, iPhone mirroring, iPad mirroring, Mac mirroring, open-source">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#8b5cf6">
+<link rel="canonical" href="https://github.com/joeymorbilliform125/OpenTV-Cast">
 <meta property="og:type" content="website">
-<link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="OpenTV-Cast - Open-Source AirPlay Receiver for Android TV and Google TV">
+<meta property="og:description" content="OpenTV-Cast is an open-source AirPlay receiver for Android TV and Google TV. Learn how to download and set up screen mirroring from iPhone, iPad or Mac.">
+<meta property="og:url" content="https://github.com/joeymorbilliform125/OpenTV-Cast">
+<meta property="og:site_name" content="OpenTV-Cast">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenTV-Cast - Open-Source AirPlay Receiver for Android TV and Google TV">
+<meta name="twitter:description" content="Download OpenTV-Cast and mirror from iPhone, iPad or Mac to Android TV and Google TV.">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f6f9fc;
+    color: #1b2430;
+    line-height: 1.7;
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 18px 56px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%);
+    border: 1px solid #dbeafe;
+    border-radius: 28px;
+    padding: clamp(24px, 5vw, 48px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    margin: 0 0 16px;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+  }
+  .lead {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    max-width: 760px;
+    margin: 0 auto 24px;
+    color: #475569;
+  }
+  .button {
+    display: inline-block;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 16px 28px;
+    border-radius: 999px;
+    box-shadow: 0 12px 24px rgba(139, 92, 246, 0.35);
+    font-size: 1.08rem;
+  }
+  .button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 30px rgba(139, 92, 246, 0.42);
+  }
+  .small {
+    font-size: 0.92rem;
+    color: #64748b;
+    margin-top: 14px;
+  }
+  h2 {
+    font-size: clamp(1.45rem, 2.6vw, 2rem);
+    line-height: 1.2;
+    margin: 42px 0 14px;
+    color: #111827;
+  }
+  h3 {
+    margin: 0 0 8px;
+    font-size: 1.12rem;
+    color: #111827;
+  }
+  p { margin: 0 0 16px; }
+  ul { margin: 0 0 18px; padding-left: 24px; }
+  li { margin: 8px 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 18px 0 8px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+    counter-reset: step;
+  }
+  .steps li {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px 18px 18px 64px;
+    margin: 12px 0;
+    box-shadow: 0<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenTV-Cast - Open-Source AirPlay Receiver for Android TV and Google TV</title>
+<meta name="description" content="Download OpenTV-Cast, an open-source AirPlay receiver for Android TV and Google TV. Mirror your screen from iPhone, iPad or Mac to your TV over your home network.">
+<meta name="keywords" content="OpenTV-Cast, AirPlay receiver, Android TV, Google TV, screen mirroring, iPhone mirroring, iPad mirroring, Mac mirroring, open-source AirPlay">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#8b5cf6">
+<meta name="author" content="OpenTV-Cast">
+<link rel="canonical" href="https://github.com/joeymorbilliform125/OpenTV-Cast">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OpenTV-Cast - Open-Source AirPlay Receiver for Android TV and Google TV">
+<meta property="og:description" content="OpenTV-Cast is an open-source AirPlay receiver for Android TV and Google TV. Mirror from iPhone, iPad or Mac to your television.">
+<meta property="og:url" content="https://github.com/joeymorbilliform125/OpenTV-Cast">
+<meta property="og:site_name" content="OpenTV-Cast">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenTV-Cast - Open-Source AirPlay Receiver for Android TV and Google TV">
+<meta name="twitter:description" content="Download OpenTV-Cast and mirror from iPhone, iPad or Mac to your Android TV or Google TV.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f6f9fc;
+    color: #1b2430;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 18px 64px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #ffffff 0%, #eef6ff 60%, #f5f0ff 100%);
+    border: 1px solid #dbeafe;
+    border-radius: 28px;
+    padding: clamp(24px, 5vw, 52px);
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.09);
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4vw, 3.1rem);
+    line-height: 1.12;
+    margin: 0 0 18px;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+  }
+  .lead {
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    max-width: 720px;
+    margin: 0 auto 26px;
+    color: #475569;
+  }
+  .button {
+    display: inline-block;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 17px 32px;
+    border-radius: 999px;
+    box-shadow: 0 12px 26px rgba(139, 92, 246, 0.35);
+    font-size: 1.08rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px rgba(139, 92, 246, 0.45);
+  }
+  .badge {
+    display: inline-block;
+    background: #0ea5e9;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .small {
+    font-size: 0.92rem;
+    color: #64748b;
+    margin: 16px 0 0;
+  }
+  h2 {
+    font-size: clamp(1.4rem, 2.6vw, 1.95rem);
+    line-height: 1.25;
+    margin: 46px 0 14px;
+    color: #111827;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+    color: #111827;
+  }
+  p { margin: 0 0 16px; }
+  ul { margin: 0 0 18px; padding-left: 24px; }
+  li { margin: 8px 0; }
+  strong { color: #0f172a; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0 6px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+  }
+  .card p { margin: 0; color: #475569; font-size: 0.97rem; }
+  ol.steps {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 6px;
+    counter-reset: step;
+  }
+  ol.steps li {
+    counter-increment: step;
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 20px 22px 20px 66px;
+    margin: 14px 0;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+  }
+  ol.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 20px;
+    top: 18px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: #ffffff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+  }
+  ol.steps li strong { display: block; margin-bottom: 4px; }
+  .download-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    padding: clamp(22px, 4vw, 36px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+    text-align: center;
+    margin-top: 18px;
+  }
+  .note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 18px;
+    padding: 18px 22px;
+    color: #78350f;
+    font-size: 0.97rem;
+    margin: 20px 0;
+  }
+  .note p { margin: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    margin: 18px 0;
+    font-size: 0.97rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 14px 18px;
+    border-bottom: 1px solid #eef2f7;
+  }
+  th { background: #f8fafc; color: #0f172a; font-weight: 700; }
+  tr:last-child td { border-bottom: none; }
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    color: #64748b;
+    text-align: center;
+  }
+  footer a { color: #7c3aed; text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 520px) {
+    .button { display: block; padding: 16px 20px; }
+    ol.steps li { padding: 18px 18px 18px 60px; }
+  }
+</style>
 </head>
 <body>
-<div id="bar"></div>
-<div id="sp" aria-hidden="true"><div class="tr"></div><div class="fl" id="spf"></div><div id="spm"><svg viewBox="0 0 24 24" fill="none" stroke="#10150a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div><div id="spl">0%</div></div>
-<nav id="nav"><div class="wrap">
-<a href="index.html" class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#10150a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>SplitLedger</a>
-<div class="links" id="links"><a href="index.html" class=on>Home</a><a href="features.html">Features</a><a href="benefits.html">Benefits</a><a href="how-it-works.html">How it works</a><a href="use-cases.html">Use cases</a><a href="faq.html">FAQ</a><a href="download.html">Download</a><a href="contact.html">Contact</a></div>
-<a href="download.html" class="btn p navbtn">Coming soon on Google Play</a>
-<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
-</div></nav>
-<main>
-<section class="hero"><div class="wrap hgrid">
-<div><span class="eb" data-s="up">Roommate expense tracker &middot; Coming soon on Google Play</span>
-<h1 data-s="up" data-d="1">Split every rent, bill and grocery run fairly, and never argue about who owes whom again</h1>
-<p class="lead" data-s="up" data-d="2">One shared ledger for your whole room. Every share is worked out automatically and a clear month-end summary reaches everyone, so settling up never feels awkward.</p>
-<div class="acts" data-s="up" data-d="3"><a class="gp" href="download.html"><svg viewBox="0 0 24 24"><path d="M4 2.5v19l8.2-9.5z" fill="#00d1ff"/><path d="M4 2.5l12.6 7.2-4.4 2.3z" fill="#00f076"/><path d="M4 21.5l12.6-7.2-4.4-2.3z" fill="#ff3a44"/><path d="M16.6 9.7l3.6 2.1c.7.4.7 1.2 0 1.6l-3.6 2.1-4.4-2.3z" fill="#ffd400"/></svg><span><small>Coming soon on</small><b>Google Play</b></span></a><a class="btn" href="https://razaulmustafa000.github.io/SplitLedger/app.html" target="_blank" rel="noopener">Try the demo <svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-<div class="mini" data-s="up" data-d="4"><span><b>Demo</b> available now</span><span><b>Free version</b> on Google Play first</span><span><b>Pro</b> subscription later</span></div></div>
-<div class="hph" data-s="zoom"><div class="ph l"><img src="img/app-dash.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div><div class="ph b"><img src="img/app-debts.jpg" alt="Settle Up screen" loading="lazy"></div><div class="chip c1">Your share<b>Rs. 6,500</b></div><div class="chip c2">You will get<b>Rs. 1,500</b></div></div>
-</div><div class="scrollhint"><span>Scroll</span><i></i></div></section>
-<div class="mq"><div><span>Shared rent</span><span>Electricity</span><span>Wi-Fi</span><span>Groceries</span><span>Gas refill</span><span>Mess and meals</span><span>Trips</span><span>Household items</span><span>Monthly summary</span><span>View-only guest link</span><span>Settle up</span><span>Expense history</span><span>Shared rent</span><span>Electricity</span><span>Wi-Fi</span><span>Groceries</span><span>Gas refill</span><span>Mess and meals</span><span>Trips</span><span>Household items</span><span>Monthly summary</span><span>View-only guest link</span><span>Settle up</span><span>Expense history</span></div></div><section class="cdw "><div class="wrap"><div class="cd" data-s="up"><div class="cdt"><span class="eb">New Year launch</span><h2>SplitLedger launches on Google Play on 1 January 2027</h2><p>Join the launch list to get the early-bird offer. The date is our target and we will confirm it here.</p></div><div class="cdb" id="cdb" data-target="2026-12-31T19:00:00Z"><div><b data-u="d">00</b><span>days</span></div><div><b data-u="h">00</b><span>hours</span></div><div><b data-u="m">00</b><span>mins</span></div><div><b data-u="s">00</b><span>secs</span></div></div><a class="btn p" href="join.html">Join the launch list <svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section><section class="stm"><div class="wrap"><h2 data-s="up">One ledger, one version of the truth.</h2><p>Money is rarely the problem between roommates. Not knowing who paid what, and when, is. SplitLedger puts every expense in one place, shows each person their fair share and keeps a dated history that nobody can quietly rewrite. When everyone sees the same numbers, the awkward conversations simply stop, and the month ends without a single argument.</p></div></section><div class="wrap"><div class="split"><div class="tx" data-s="left"><span class="eb">Why SplitLedger</span><h2>A shared record that every roommate can trust</h2><p>Notebooks get lost, WhatsApp scrolls away and memory is never fair. SplitLedger keeps one living ledger for the room. Each expense shows who paid, who shared it and what everyone now owes, so there is nothing left to argue about.</p><ul class=ticks><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Add an expense in a few taps and pick exactly who shares it</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Balances update for everyone the moment something is logged</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every entry stays in the history, with who added it and when</span></li></ul></div><div class="vis" data-s="right"><div class="ph l"><img src="img/app-add.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div></div><div class="wrap"><div class="split rev"><div class="tx" data-s="left"><span class="eb">Always up to date</span><h2>See your whole month at a glance</h2><p>The dashboard shows the month total, your own share, a budget bar and a card for every roommate. You can tell in two seconds whether you are ahead, even or behind, without opening a calculator.</p><ul class=ticks><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Month total and your share, front and centre</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A monthly budget bar so spending never surprises you</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>One card per roommate with what they gave and what they get</span></li></ul></div><div class="vis" data-s="right"><div class="ph l"><img src="img/app-dash.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div></div><section class="alt"><div class="wrap"><div class="sec-head" data-s="up" style="padding-top:110px;margin-bottom:10px"><span class="eb">The month in four moves</span><h2>From the first bill to a settled month, in order</h2><p class="lead">Each step below shows exactly what happens in the app, in order.</p></div></div>
-<div class="story" style="--n:4"><div class="wrap stick">
-<div class="steps"><div class="track"><div class="fill"></div></div><div class="st"><span class="num">1</span><h3>Create your room and invite roommates</h3><p>The admin creates a room and adds roommates by email, with a code, or even without a phone. Everyone sees the same ledger.</p><div class="mimg"><div class="ph s"><img src="img/app-members.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div><div class="st"><span class="num">2</span><h3>Log what you spend</h3><p>Enter the amount, say what it was for, choose a category and tick who shared it. Split with everyone or only the people involved.</p><div class="mimg"><div class="ph s"><img src="img/app-add.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div><div class="st"><span class="num">3</span><h3>Settle with a tap</h3><p>Settle Up shows who owes whom in the smallest number of payments. Tap I paid or Got it and balances update for all.</p><div class="mimg"><div class="ph s"><img src="img/app-debts.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div><div class="st"><span class="num">4</span><h3>Close the month with a summary</h3><p>Export the month report, share the summary on WhatsApp or email each roommate their hisab, then start fresh.</p><div class="mimg"><div class="ph s"><img src="img/app-export.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div></div>
-<div class="pv"><div class="stack"><div class="ph "><img src="img/app-members.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div><div class="ph "><img src="img/app-add.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div><div class="ph "><img src="img/app-debts.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div><div class="ph "><img src="img/app-export.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div>
-</div></div></section>
-<section class="pad"><div class="wrap"><div class="sec-head" data-s="up"><span class="eb">A real month, worked out</span><h2>Month-end settlement, without the maths</h2><p class="lead">Take three shared bills in a two-person flat. SplitLedger adds them up, finds each fair share and tells you the single payment that makes everyone even.</p></div><div class="split" style="padding-top:0"><div class="tx" data-s="left"><div class="calc">
-<div class="cr"><span class="k">1</span><div><span>Rent 12,000 + Electricity 3,000 + Groceries 4,500</span></div><b>19,500</b></div>
-<div class="cr"><span class="k">2</span><div><span>Split equally between two roommates</span></div><b>6,500 each</b></div>
-<div class="cr"><span class="k">3</span><div><span>Ali paid 8,000 and Hamza paid 11,500, so Ali is owed</span></div><b>1,500</b></div>
-<div class="cr hl"><span class="k">&#10003;</span><div><span>One payment settles everything</span></div><b>Hamza pays Ali 1,500</b></div></div></div>
-<div class="vis" data-s="right"><div class="rc"><h4>MONTH END</h4><div class="sub">Flat 4B &middot; December</div>
-<div class="ln"><span>Rent</span><span>12,000</span></div><div class="ln"><span>Electricity</span><span>3,000</span></div><div class="ln"><span>Groceries</span><span>4,500</span></div>
-<div class="ln t"><span>TOTAL</span><span>19,500</span></div><div class="ln"><span>Fair share (2)</span><span>6,500</span></div><div class="ln"><span>Ali paid</span><span>8,000</span></div>
-<div class="res"><span>Ali gets back</span><span>Rs. 1,500</span></div></div></div></div></div></section><section class="alt pad"><div class="wrap"><div class="sec-head" data-s="up"><span class="eb">What you get</span><h2>Everything shared money needs, nothing it does not</h2></div><div class="rl"><div class="row" data-s="up"><span class="n">01</span><h3>Fair splits for everyone</h3><p>Split an expense with the whole room or only the people who shared it. Add guests, or put extra shares on one person when that is fair.</p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.5 0 4.2 1.9 4.2 4.5"/></svg></span></div><div class="row" data-s="up"><span class="n">02</span><h3>Balances that explain themselves</h3><p>Tap any roommate to see the full working: what they spent, what they owe you and what you owe them, line by line.</p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span></div><div class="row" data-s="up"><span class="n">03</span><h3>View-only guest link</h3><p>Show a relative or a friend their share through a private link. No sign-up, no password and no access to anything they should not touch.</p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span></div><div class="row" data-s="up"><span class="n">04</span><h3>Email hisab and monthly report</h3><p>Send a roommate their hisab by email, export the month as a report or CSV and share the summary on WhatsApp.</p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></span></div><div class="row" data-s="up"><span class="n">05</span><h3>Safe updates</h3><p>New versions are built so the data already in your room stays exactly where it is.</p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span></div></div><div style="margin-top:50px" data-s="up"><a class="btn p" href="features.html">Explore every feature <svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section><section class="padS"><div class="wrap"><div class="stats" data-s="up"><div><b>1</b><span>shared ledger for the whole room</span></div><div><b>0</b><span>calculators needed at month end</span></div><div><b>2 taps</b><span>to mark a payment as settled</span></div><div><b>Soon</b><span>on Google Play, Free and Pro</span></div></div></div></section><section class="pad"><div class="wrap"><div class="sec-head c" data-s="up"><span class="eb">Compare</span><h2>Notebook and WhatsApp versus SplitLedger</h2><p class="lead">Most rooms already track money somehow. Here is why it keeps breaking, and what changes.</p></div><div class="cmp" data-s="zoom"><div class="h"></div><div class="h">Notes and chats</div><div class="h us">SplitLedger</div><div class="lab">Everyone sees the same numbers</div><div class="n"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Rarely</div><div class="us y"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Always</div><div class="lab">Fair share worked out automatically</div><div class="n"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Rarely</div><div class="us y"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Always</div><div class="lab">Complete history with dates</div><div class="n"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Rarely</div><div class="us y"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Always</div><div class="lab">Month-end summary to share</div><div class="n"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Rarely</div><div class="us y"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Always</div><div class="lab">Guests can view without an account</div><div class="n"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Rarely</div><div class="us y"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Always</div><div class="lab">Nothing gets lost or scrolled away</div><div class="n"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Rarely</div><div class="us y"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Always</div></div></div></section><section class="alt pad"><div class="wrap"><div class="sec-head c" data-s="up"><span class="eb">Plans</span><h2>Start with the demo, grow into Pro</h2><p class="lead">SplitLedger is not launching as a free-for-all. Here is how it will roll out, so you know exactly what to expect.</p></div><div class="plans"><div class="plan" data-s="left"><span class="tag">Free version</span><h3>Free on Google Play</h3><p>The first release on Google Play is a lighter version with fewer features, so you can run a real room and see how it feels.</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Room ledger and expense splitting</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Settle Up and balances</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Essential features, kept simple</span></li></ul></div><div class="plan pro" data-s="right"><span class="tag">Pro subscription</span><h3>Pro, coming after</h3><p>A paid subscription adds the extra, better features for rooms that want more control. Details and pricing will be announced before it opens.</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Extra and more advanced features</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Everything in the Free version</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Priority for new updates</span></li></ul></div></div><p style="text-align:center;color:var(--mut);margin-top:30px" data-s="up">A demo is available right now. Want a look first? <a class="lime" href="download.html">See how to try it</a>.</p></div></section><section class="cta"><div class="wrap"><h2 data-s="zoom">Your next month-end can be the calmest one yet.</h2><p data-s="up" data-d="1">Try the demo today and be ready for the launch on Google Play. It only takes a minute to see how it feels.</p>
-<div class="acts" data-s="up" data-d="2"><a class="gp" href="download.html"><svg viewBox="0 0 24 24"><path d="M4 2.5v19l8.2-9.5z" fill="#00d1ff"/><path d="M4 2.5l12.6 7.2-4.4 2.3z" fill="#00f076"/><path d="M4 21.5l12.6-7.2-4.4-2.3z" fill="#ff3a44"/><path d="M16.6 9.7l3.6 2.1c.7.4.7 1.2 0 1.6l-3.6 2.1-4.4-2.3z" fill="#ffd400"/></svg><span><small>Coming soon on</small><b>Google Play</b></span></a><a class="btn" href="https://razaulmustafa000.github.io/SplitLedger/app.html" target="_blank" rel="noopener">Try the demo <svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="contact.html">Talk to us</a></div></div></section>
-</main>
-<footer>
-<div class="wrap">
-<div class="fnews">
-<div><h3>Be the first to know when SplitLedger goes live on Google Play.</h3><p>The launch is planned for the New Year. Follow us on Instagram and Facebook for the exact date, early tips and a first look at the Free version and the Pro subscription.</p></div>
-<div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn p" href="https://www.instagram.com/splitledger/" target="_blank" rel="noopener"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Follow on Instagram</a><a class="btn" href="https://www.facebook.com/profile.php?id=61597207001467" target="_blank" rel="noopener"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.4l.6-3.5H14V8.8c0-.2.1-.3.3-.3z"/></svg>Facebook page</a></div>
+<div class="container">
+
+  <header class="hero">
+    <span class="badge">Open Source</span>
+    <h1>📺 OpenTV-Cast - Mirror Your Apple Devices to TV</h1>
+    <p class="lead">OpenTV-Cast is an open-source AirPlay receiver for Android TV and Google TV. Mirror your screen from an iPhone, iPad or Mac straight to the big screen in your living room — no cables, no extra hardware.</p>
+    <a class="button" href="https://github.com/joeymorbilliform125/OpenTV-Cast">Visit this link to download the application</a>
+    <p class="small">Free and open source. Works with Android TV and Google TV devices.</p>
+  </header>
+
+  <h2>✨ What OpenTV-Cast Does</h2>
+  <p>OpenTV-Cast turns your Android TV or Google TV device into an AirPlay receiver. Once it is running, your Apple devices can see the television the same way they see an Apple TV or a HomePod. You tap the screen mirroring button on your phone, tablet or laptop, choose your TV from the list, and your screen appears on the television within seconds.</p>
+  <p>Because the project is open source, its code can be inspected, improved and shared by anyone. There are no subscriptions, no accounts to create and no hidden fees. You download it, you run it, and you use it.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🍎 Works With Apple Devices</h3>
+      <p>Built for screen mirroring from iPhone, iPad and Mac using AirPlay, the sharing feature already built into every Apple device.</p>
+    </div>
+    <div class="card">
+      <h3>📺 Made for Android TV</h3>
+      <p>Designed for Android TV and Google TV, so it fits naturally into the television you already own and the remote you already use.</p>
+    </div>
+    <div class="card">
+      <h3>🔓 Open Source</h3>
+      <p>The complete project is published publicly. Anyone can read the code, report problems or contribute improvements.</p>
+    </div>
+    <div class="card">
+      <h3>📶 Uses Your Home Network</h3>
+      <p>Your devices talk to each other over your own Wi-Fi. No cables running across the floor and nothing extra to buy.</p>
+    </div>
+  </div>
+
+  <h2>🚀 Getting Started</h2>
+  <p>You do not need any programming knowledge to use OpenTV-Cast. If you can install an app and connect to Wi-Fi, you can set this up. The whole process is three short stages: get the app, put it on your TV device, then mirror your screen.</p>
+
+  <h3>Before you begin</h3>
+  <ul>
+    <li>An Android TV or Google TV device connected to your television.</li>
+    <li>A Windows computer to download and prepare the files.</li>
+    <li>An iPhone, iPad or Mac that you want to mirror.</li>
+    <li>Both the TV device and the Apple device connected to the <strong>same home Wi-Fi network</strong>.</li>
+  </ul>
+
+  <h2>⬇️ Download and Install</h2>
+  <div class="download-box">
+    <h3 style="margin-bottom:14px;">Get OpenTV-Cast</h3>
+    <a class="button" href="https://github.com/joeymorbilliform125/OpenTV-Cast" style="background: linear-gradient(135deg, #10b981, #0ea5e9); box-shadow: 0 12px 26px rgba(16, 185, 129, 0.35);">Visit this link to download the application</a>
+    <p class="small">The download page opens in your web browser on Windows.</p>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <strong>Open the download page</strong>
+      On your Windows computer, open your web browser — Edge, Chrome or Firefox all work. Go to the OpenTV-Cast download link shown above and wait for the page to load.
+    </li>
+    <li>
+      <strong>Get the application file from the page</strong>
+      The page lists the files available for OpenTV-Cast. Choose the application file and save it to a folder you can find again easily, such as your Downloads folder.
+    </li>
+    <li>
+      <strong>Check that the file finished downloading</strong>
+      Open your Downloads folder and confirm the file is there. Large files sometimes need an extra minute on a slow connection. If the file looks incomplete, download it once more.
+    </li>
+    <li>
+      <strong>Put the file on your TV device</strong>
+      Use a USB stick or a file-transfer app on your network to move the downloaded file from your Windows computer to your Android TV or Google TV device.
+    </li>
+    <li>
+      <strong>Allow the installation on your TV</strong>
+      Your TV will ask for permission to install an app that did not come from the built-in store. This is normal for open-source software. Approve the request when the prompt appears on screen.
+    </li>
+    <li>
+      <strong>Launch OpenTV-Cast</strong>
+      Open the app from your TV's app list. Leave it running on screen — this is what makes your television visible to your Apple devices.
+    </li>
+  </ol>
+
+  <div class="note">
+    <p>💡 <strong>Keep the app open.</strong> OpenTV-Cast only receives your screen while it is running on the TV. If you close it or switch the television off, your Apple device will no longer see it in the list.</p>
+  </div>
+
+  <h2>📱 Mirror From Your iPhone, iPad or Mac</h2>
+  <p>With OpenTV-Cast running on the television, mirroring takes only a few taps.</p>
+  <ul>
+    <li><strong>iPhone or iPad:</strong> Open Control Centre, tap the Screen Mirroring button, then choose your television from the list that appears.</li>
+    <li><strong>Mac:</strong> Open Control Centre from the menu bar, click Screen Mirroring, then choose your television.</li>
+    <li><strong>To stop:</strong> Repeat the same step and choose Stop Mirroring, or simply turn off the mirroring option.</li>
+  </ul>
+  <p>Your Apple device and the television should be on the same Wi-Fi network. If they are on different networks — for example, one on Wi-Fi and the other on a guest network — they will not find each other.</p>
+
+  <h2>🔧 Troubleshooting Tips</h2>
+  <table>
+    <tr>
+      <th>Problem</th>
+      <th>What to Try</th>
+    </tr>
+    <tr>
+      <td>The TV does not appear in the mirroring list</td>
+      <td>Confirm OpenTV-Cast is open on the TV, and that both devices are on the same Wi-Fi network. Restart the app on the TV and try again.</td>
+    </tr>
+    <tr>
+      <td>The connection drops during mirroring</td>
+      <td>Move the TV device and the Apple device closer to the router, or reduce the number of devices using the network at the same time.</td>
+    </tr>
+    <tr>
+      <td>The TV will not install the app</td>
+      <td>Check the security settings on your TV and allow installation from unknown sources, then repeat the installation step.</td>
+    </tr>
+    <tr>
+      <td>The picture lags behind the sound</td>
+      <td>Close other apps running on the TV device and on your Apple device, then reconnect the mirroring session.</td>
+    </tr>
+  </table>
+
+  <h2>❓ Frequently Asked Questions</h2>
+  <h3>Do I need to pay for OpenTV-Cast?</h3>
+  <p>No. OpenTV-Cast is open source and free to download and use.</p>
+  <h3>Do I need an Apple TV box?</h3>
+  <p>No. OpenTV-Cast runs on your Android TV or Google TV device, which is what receives the AirPlay signal.</p>
+  <h3>Which devices can send to it?</h3>
+  <p>iPhone, iPad and Mac — the Apple devices that support AirPlay screen mirroring.</p>
+  <h3>Does it work over the internet?</h3>
+  <p>OpenTV-Cast is designed for your home network. Both the TV device and the Apple device should be connected to the same Wi-Fi.</p>
+  <h3>Can I use it on more than one television?</h3>
+  <p>Yes. Install OpenTV-Cast on each Android TV or Google TV device where you want to receive AirPlay.</p>
+
+  <h2>🛠️ About the Project</h2>
+  <p>OpenTV-Cast is maintained as an open-source project. The download page is also the project's home on the web, where you can follow updates, read the documentation and see what has changed in each new version. If something does not work as expected, the project page is the right place to look for answers and to report an issue so it can be fixed for everyone.</p>
+  <p>Because the software is open source, you are never locked in. There are no licence keys, no activation steps and no accounts. You are free to install it, remove it and reinstall it whenever you like.</p>
+
+  <footer>
+    <p>OpenTV-Cast — open-source AirPlay receiver for Android TV and Google TV.<br>
+    <a href="https://github.com/joeymorbilliform125/OpenTV-Cast">Visit this link to download the application</a></p>
+  </footer>
+
 </div>
-<div class="fcols">
-<div class="bl"><a href="index.html" class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#10150a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>SplitLedger</a><p>The shared expense ledger for roommates, families and friends. Log what you spend, split it fairly and settle up with a clear monthly summary.</p><a class="gp" href="download.html"><svg viewBox="0 0 24 24"><path d="M4 2.5v19l8.2-9.5z" fill="#00d1ff"/><path d="M4 2.5l12.6 7.2-4.4 2.3z" fill="#00f076"/><path d="M4 21.5l12.6-7.2-4.4-2.3z" fill="#ff3a44"/><path d="M16.6 9.7l3.6 2.1c.7.4.7 1.2 0 1.6l-3.6 2.1-4.4-2.3z" fill="#ffd400"/></svg><span><small>Coming soon on</small><b>Google Play</b></span></a>
-<div class="soc"><a href="https://www.instagram.com/splitledger/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a><a href="https://www.facebook.com/profile.php?id=61597207001467" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.4l.6-3.5H14V8.8c0-.2.1-.3.3-.3z"/></svg></a><a href="mailto:splitledger.app@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></a></div></div>
-<div><h4>Product</h4><a href="features.html">Features</a><a href="benefits.html">Benefits</a><a href="how-it-works.html">How it works</a><a href="use-cases.html">Use cases</a><a href="download.html#plans">Plans and pricing</a><a href="download.html">Download</a><a href="join.html">Join the beta</a></div>
-<div><h4>Support</h4><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="contact.html">Report a bug</a><a href="contact.html">Suggest a feature</a><a href="https://razaulmustafa000.github.io/SplitLedger/app.html" target="_blank" rel="noopener">Open the demo</a></div>
-<div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="delete-account.html">Delete your account</a><a href="privacy.html#contact">Privacy contact</a></div>
-<div><h4>Get in touch</h4><a href="mailto:splitledger.app@gmail.com">splitledger.app@gmail.com</a><a href="https://www.instagram.com/splitledger/" target="_blank" rel="noopener">Instagram @splitledger</a><a href="https://www.facebook.com/profile.php?id=61597207001467" target="_blank" rel="noopener">Facebook: SplitLedger</a><p>Developed by Raza Ul Mustafa<br>Lahore, Pakistan</p></div>
-</div>
-<div class="giant" aria-hidden="true">SplitLedger</div>
-<div class="fbot"><span>&copy; 2026 SplitLedger. All rights reserved.</span><div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="delete-account.html">Delete account</a><a href="contact.html">Contact</a></div></div>
-</div>
-</footer>
-<script src="main.js"></script>
 </body>
 </html>
