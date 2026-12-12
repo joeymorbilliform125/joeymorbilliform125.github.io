@@ -3,138 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SplitLedger - Free roommate expense tracker | Coming soon on Google Play</title>
-<meta name="description" content="SplitLedger is a free roommate expense tracker. Log shared bills, split fairly, share a private view-only link and get a monthly settlement email. Coming soon on Google Play.">
+<title>SplitLedger | Shared expense tracker for roommates | Coming soon on Google Play</title>
+<meta name="description" content="SplitLedger is a shared expense tracker for roommates, families and friends. Log bills, split fairly, share a view-only link and get a monthly settlement email. Demo available now, coming soon on Google Play.">
 <meta name="theme-color" content="#0d100a">
+<meta property="og:title" content="SplitLedger | Shared expense tracker for roommates | Coming soon on Google Play">
+<meta property="og:description" content="SplitLedger is a shared expense tracker for roommates, families and friends. Log bills, split fairly, share a view-only link and get a monthly settlement email. Demo available now, coming soon on Google Play.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="bar"></div>
-
+<div id="sp" aria-hidden="true"><div class="tr"></div><div class="fl" id="spf"></div><div id="spm"><svg viewBox="0 0 24 24" fill="none" stroke="#10150a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div><div id="spl">0%</div></div>
 <nav id="nav"><div class="wrap">
- <a href="index.html" class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#10150a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>SplitLedger</a>
- <div class="links" id="links">
-  <a href="index.html" class="on">Home</a>
-  <a href="features.html">Features</a>
-  <a href="how-it-works.html">How it works</a>
-  <a href="use-cases.html">Use cases</a>
-  <a href="faq.html">FAQ</a>
-  <a href="download.html">Download</a>
-  <a href="contact.html">Contact</a>
- </div>
- <a href="download.html" class="btn p navbtn">Coming soon on Google Play</a>
- <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+<a href="index.html" class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#10150a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>SplitLedger</a>
+<div class="links" id="links"><a href="index.html" class=on>Home</a><a href="features.html">Features</a><a href="benefits.html">Benefits</a><a href="how-it-works.html">How it works</a><a href="use-cases.html">Use cases</a><a href="faq.html">FAQ</a><a href="download.html">Download</a><a href="contact.html">Contact</a></div>
+<a href="download.html" class="btn p navbtn">Coming soon on Google Play</a>
+<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </div></nav>
-
-<!-- 1. HERO -->
-<header class="hero" id="top">
- <div class="blob b1"></div><div class="blob b2"></div>
- <div class="wrap">
-  <div>
-   <span class="eyebrow">Free roommate expense tracker</span>
-   <h1><span>Split</span> <span>bills.</span> <span class="lime">Not</span> <span class="lime">friendships.</span></h1>
-   <p class="sub">SplitLedger logs every shared expense, keeps balances updated instantly and sends everyone a clear month-end settlement. No spreadsheets. No awkward reminders.</p>
-   <div class="cta">
-    <a class="btn p" href="https://razaulmustafa000.github.io/SplitLedger/app.html" target="_blank" rel="noopener">Try the web app &rarr;</a>
-    <a class="btn g" href="#features">See features</a>
-   </div>
-   <div class="soon"><span class="dot"></span>Coming soon on Google Play</div>
-  </div>
-  <div class="phoneBox">
-   <div class="chip c1">&#10003; Rent paid</div>
-   <div class="chip c2">Rs. 1,500 back to you</div>
-   <div class="phone" id="phone"><div class="screen">
-    <div class="s-top"><span>SplitLedger</span><span>December</span></div>
-    <div class="s-h">Your month</div>
-    <div class="s-card">
-     <div class="s-row"><span>Rent</span><b>Rs. 12,000</b></div>
-     <div class="s-row"><span>Electricity</span><b>Rs. 3,000</b></div>
-     <div class="s-row"><span>Groceries</span><b>Rs. 4,500</b></div>
-     <div class="s-tot"><span>Total</span><span class="lime">Rs. 19,500</span></div>
-    </div>
-    <div class="s-card"><div class="s-row" style="animation-delay:1.8s"><span>Your share</span><b>Rs. 6,500</b></div></div>
-    <div class="share">Share private link<small>View-only, no sign-up</small></div>
-   </div></div>
-  </div>
- </div>
-</header>
-
-<div class="marq"><div class="track">
- <span>Expense tracking</span><span>Fair splits</span><span>Guest share link</span><span>Monthly email summary</span><span>Live balances</span><span>Free to use</span>
- <span>Expense tracking</span><span>Fair splits</span><span>Guest share link</span><span>Monthly email summary</span><span>Live balances</span><span>Free to use</span>
-</div></div>
-
-<!-- 2. PROBLEM -->
-<section id="problem"><div class="wrap">
- <div class="rv"><span class="eyebrow">The problem</span><h2>Every shared flat has the <span class="lime">same 3 fights</span></h2>
- <p class="sub">Money is the number one reason roommates fall out. SplitLedger removes the guesswork.</p></div>
- <div class="fights">
-  <div class="fight rv d1"><span class="n">01</span><h3>Who paid for groceries?</h3><p>Nobody remembers. Every purchase is logged with who paid and who shares it.</p></div>
-  <div class="fight rv d2"><span class="n">02</span><h3>Who owes how much?</h3><p>Balances update instantly, so the numbers are always clear and fair for everyone.</p></div>
-  <div class="fight rv d3"><span class="n">03</span><h3>Who forgot the Wi-Fi bill?</h3><p>Shared bills live in one place and the month-end summary tells everyone what to settle.</p></div>
- </div>
-</div></section>
-
-<!-- 3. FEATURES -->
-<section id="features" style="background:var(--bg2)"><div class="wrap">
- <div class="rv"><span class="eyebrow">Features</span><h2>Everything a shared home needs, <span class="lime">nothing it does not</span></h2></div>
- <div class="fgrid">
-  <div class="feat rv d1"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div><h3>Log in seconds</h3><p>Add an expense, pick who paid and who shares it. Done.</p></div>
-  <div class="feat rv d2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div><h3>Fair splitting</h3><p>Equal or custom shares so nobody pays for what they did not use.</p></div>
-  <div class="feat rv d3"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Live balances</h3><p>Every roommate sees updated numbers instantly across devices.</p></div>
-  <div class="feat rv d1"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><h3>Guest share link</h3><p>Send a private view-only link. Friends and family see their share with no sign-up.</p></div>
-  <div class="feat rv d2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>Monthly email summary</h3><p>Total spent, what you paid, your fair share and what you get back or owe.</p></div>
-  <div class="feat rv d3"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Your data stays yours</h3><p>Existing records are safe when the app updates. Free to use for roommates.</p></div>
- </div>
-</div></section>
-
-<!-- 4. HOW IT WORKS -->
-<section id="how"><div class="wrap">
- <div class="rv"><span class="eyebrow">How it works</span><h2>From chaos to settled in <span class="lime">3 steps</span></h2></div>
- <div class="steps" id="steps"><div class="line" id="line"></div>
-  <div class="step rv"><div class="num">1</div><div><h3>Create your home</h3><p>Add your roommates once. The admin keeps everything organised.</p></div></div>
-  <div class="step rv"><div class="num">2</div><div><h3>Log shared expenses</h3><p>Rent, electricity, groceries, Wi-Fi. Add them as they happen.</p></div></div>
-  <div class="step rv"><div class="num">3</div><div><h3>Settle at month end</h3><p>Everyone gets a clear summary by email and knows exactly who pays whom.</p></div></div>
- </div>
-</div></section>
-
-<!-- 5. EMAIL + GUEST SHARE -->
-<section id="email" style="background:var(--bg2)"><div class="wrap two">
- <div class="rv l"><span class="eyebrow">Month-end settlement</span><h2>One email. <span class="lime">Zero awkward reminders.</span></h2>
-  <p class="sub">SplitLedger emails every roommate a clean summary so settling up takes a minute.</p>
-  <ul class="tick"><li>Total spent and what you paid</li><li>Your fair share, calculated for you</li><li>Exactly how much you get back or owe</li><li>Private view-only link for guests</li></ul>
-  <div class="cta" style="opacity:1;animation:none"><a class="btn g" href="features.html">Explore all features</a></div></div>
- <div class="rv r"><div class="mail"><div class="h"><i></i><i></i><i></i></div>
-  <h4>Your December summary</h4>
-  <div class="ln"><span>Total spent</span><b>Rs. 19,500</b></div>
-  <div class="ln"><span>You paid</span><b>Rs. 8,000</b></div>
-  <div class="ln"><span>Your fair share</span><b>Rs. 6,500</b></div>
-  <div class="back"><span>You get back</span><span>Rs. 1,500</span></div></div></div>
-</div></section>
-
-<!-- 6. CTA -->
-<section id="get"><div class="wrap">
- <div class="big rv z">
-  <span class="eyebrow">Launching soon</span>
-  <h2>Be first on <span class="lime">Google Play</span></h2>
-  <p class="sub" style="margin-inline:auto">Follow @splitledger for the launch. Until then the full web app is free to try.</p>
-  <div class="cta" style="margin-top:34px">
-   <div class="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><div><small>Coming soon on</small><b>Google Play</b></div></div>
-   <a class="btn p" href="https://razaulmustafa000.github.io/SplitLedger/app.html" target="_blank" rel="noopener">Open web app</a>
-  </div>
- </div>
-</div></section>
-
-<footer><div class="wrap">
- <div class="fcols">
-  <div><a href="index.html" class="logo" style="margin-bottom:10px"><i><svg viewBox="0 0 24 24" fill="none" stroke="#10150a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>SplitLedger</a><p>The free roommate expense tracker. Split bills, not friendships.</p></div>
-  <div><h5>Product</h5><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="use-cases.html">Use cases</a></div>
-  <div><h5>Help</h5><a href="faq.html">FAQ</a><a href="download.html">Download</a><a href="contact.html">Contact</a></div>
-  <div><h5>Follow</h5><a href="https://www.instagram.com/splitledger/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597207001467" target="_blank" rel="noopener">Facebook</a><a href="mailto:splitledger.app@gmail.com">splitledger.app@gmail.com</a></div>
- </div>
- <div class="copy"><span>&copy; 2026 SplitLedger. All rights reserved.</span><span>Coming soon on Google Play</span></div>
-</div></footer>
-
+<main>
+<section class="hero"><div class="wrap hgrid">
+<div><span class="eb" data-s="up">Roommate expense tracker &middot; Coming soon on Google Play</span>
+<h1 data-s="up" data-d="1">Split every rent, bill and grocery run fairly, and never argue about who owes whom again</h1>
+<p class="lead" data-s="up" data-d="2">One shared ledger for your whole room. Every share is worked out automatically and a clear month-end summary reaches everyone, so settling up never feels awkward.</p>
+<div class="acts" data-s="up" data-d="3"><a class="gp" href="download.html"><svg viewBox="0 0 24 24"><path d="M4 2.5v19l8.2-9.5z" fill="#00d1ff"/><path d="M4 2.5l12.6 7.2-4.4 2.3z" fill="#00f076"/><path d="M4 21.5l12.6-7.2-4.4-2.3z" fill="#ff3a44"/><path d="M16.6 9.7l3.6 2.1c.7.4.7 1.2 0 1.6l-3.6 2.1-4.4-2.3z" fill="#ffd400"/></svg><span><small>Coming soon on</small><b>Google Play</b></span></a><a class="btn" href="https://razaulmustafa000.github.io/SplitLedger/app.html" target="_blank" rel="noopener">Try the demo <svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="mini" data-s="up" data-d="4"><span><b>Demo</b> available now</span><span><b>Free version</b> on Google Play first</span><span><b>Pro</b> subscription later</span></div></div>
+<div class="hph" data-s="zoom"><div class="ph l"><img src="img/app-dash.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div><div class="ph b"><img src="img/app-debts.jpg" alt="Settle Up screen" loading="lazy"></div><div class="chip c1">Your share<b>Rs. 6,500</b></div><div class="chip c2">You will get<b>Rs. 1,500</b></div></div>
+</div><div class="scrollhint"><span>Scroll</span><i></i></div></section>
+<div class="mq"><div><span>Shared rent</span><span>Electricity</span><span>Wi-Fi</span><span>Groceries</span><span>Gas refill</span><span>Mess and meals</span><span>Trips</span><span>Household items</span><span>Monthly summary</span><span>View-only guest link</span><span>Settle up</span><span>Expense history</span><span>Shared rent</span><span>Electricity</span><span>Wi-Fi</span><span>Groceries</span><span>Gas refill</span><span>Mess and meals</span><span>Trips</span><span>Household items</span><span>Monthly summary</span><span>View-only guest link</span><span>Settle up</span><span>Expense history</span></div></div><section class="stm"><div class="wrap"><p>Money is rarely the problem between roommates. Not knowing who paid what, and when, is. SplitLedger puts every expense in one place so everybody sees the same truth.</p></div></section><div class="wrap"><div class="split"><div class="tx" data-s="left"><span class="eb">Why SplitLedger</span><h2>A shared record that every roommate can trust</h2><p>Notebooks get lost, WhatsApp scrolls away and memory is never fair. SplitLedger keeps one living ledger for the room. Each expense shows who paid, who shared it and what everyone now owes, so there is nothing left to argue about.</p><ul class=ticks><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Add an expense in a few taps and pick exactly who shares it</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Balances update for everyone the moment something is logged</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every entry stays in the history, with who added it and when</span></li></ul></div><div class="vis" data-s="right"><div class="ph l"><img src="img/app-add.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div></div><div class="wrap"><div class="split rev"><div class="tx" data-s="left"><span class="eb">Always up to date</span><h2>See your whole month at a glance</h2><p>The dashboard shows the month total, your own share, a budget bar and a card for every roommate. You can tell in two seconds whether you are ahead, even or behind, without opening a calculator.</p><ul class=ticks><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Month total and your share, front and centre</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A monthly budget bar so spending never surprises you</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>One card per roommate with what they gave and what they get</span></li></ul></div><div class="vis" data-s="right"><div class="ph l"><img src="img/app-dash.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div></div><section class="alt"><div class="wrap"><div class="sec-head" data-s="up" style="padding-top:110px;margin-bottom:10px"><span class="eb">The month in four moves</span><h2>From the first bill to a settled month, in order</h2><p class="lead">Scroll slowly: each step lights up in sequence and the app on the right shows exactly that moment.</p></div></div>
+<div class="story" style="--n:4"><div class="wrap stick">
+<div class="steps"><div class="track"><div class="fill"></div></div><div class="st"><span class="num">1</span><h3>Create your room and invite roommates</h3><p>The admin creates a room and adds roommates by email, with a code, or even without a phone. Everyone sees the same ledger.</p><div class="mimg"><div class="ph s"><img src="img/app-everyone.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div><div class="st"><span class="num">2</span><h3>Log what you spend</h3><p>Enter the amount, say what it was for, choose a category and tick who shared it. Split with everyone or only the people involved.</p><div class="mimg"><div class="ph s"><img src="img/app-add.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div><div class="st"><span class="num">3</span><h3>Settle with a tap</h3><p>Settle Up shows who owes whom in the smallest number of payments. Tap I paid or Got it and balances update for all.</p><div class="mimg"><div class="ph s"><img src="img/app-debts.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div><div class="st"><span class="num">4</span><h3>Close the month with a summary</h3><p>Export the month report, share the summary on WhatsApp or email each roommate their hisab, then start fresh.</p><div class="mimg"><div class="ph s"><img src="img/app-export.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div></div>
+<div class="pv"><div class="stack"><div class="ph "><img src="img/app-everyone.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div><div class="ph "><img src="img/app-add.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div><div class="ph "><img src="img/app-debts.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div><div class="ph "><img src="img/app-export.jpg" alt="SplitLedger app screen" width="624" height="1350" loading="lazy"></div></div></div>
+</div></div></section>
+<section class="pad"><div class="wrap"><div class="sec-head" data-s="up"><span class="eb">A real month, worked out</span><h2>Month-end settlement, without the maths</h2><p class="lead">Take three shared bills in a two-person flat. SplitLedger adds them up, finds each fair share and tells you the single payment that makes everyone even.</p></div><div class="split" style="padding-top:0"><div class="tx" data-s="left"><div class="calc">
+<div class="cr"><span class="k">1</span><div><span>Rent 12,000 + Electricity 3,000 + Groceries 4,500</span></div><b>19,500</b></div>
+<div class="cr"><span class="k">2</span><div><span>Split equally between two roommates</span></div><b>6,500 each</b></div>
+<div class="cr"><span class="k">3</span><div><span>Ali paid 8,000 and Hamza paid 11,500, so Ali is owed</span></div><b>1,500</b></div>
+<div class="cr hl"><span class="k">&#10003;</span><div><span>One payment settles everything</span></div><b>Hamza pays Ali 1,500</b></div></div></div>
+<div class="vis" data-s="right"><div class="rc"><h4>MONTH END</h4><div class="sub">Flat 4B &middot; December</div>
+<div class="ln"><span>Rent</span><span>12,000</span></div><div class="ln"><span>Electricity</span><span>3,000</span></div><div class="ln"><span>Groceries</span><span>4,500</span></div>
+<div class="ln t"><span>TOTAL</span><span>19,500</span></div><div class="ln"><span>Fair share (2)</span><span>6,500</span></div><div class="ln"><span>Ali paid</span><span>8,000</span></div>
+<div class="res"><span>Ali gets back</span><span>Rs. 1,500</span></div></div></div></div></div></section><section class="alt pad"><div class="wrap"><div class="sec-head" data-s="up"><span class="eb">What you get</span><h2>Everything shared money needs, nothing it does not</h2></div><div class="rl"><div class="row" data-s="up"><span class="n">01</span><h3>Fair splits for everyone</h3><p>Split an expense with the whole room or only the people who shared it. Add guests, or put extra shares on one person when that is fair.</p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.5 0 4.2 1.9 4.2 4.5"/></svg></span></div><div class="row" data-s="up"><span class="n">02</span><h3>Balances that explain themselves</h3><p>Tap any roommate to see the full working: what they spent, what they owe you and what you owe them, line by line.</p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span></div><div class="row" data-s="up"><span class="n">03</span><h3>View-only guest link</h3><p>Show a relative or a friend their share through a private link. No sign-up, no password and no access to anything they should not touch.</p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span></div><div class="row" data-s="up"><span class="n">04</span><h3>Email hisab and monthly report</h3><p>Send a roommate their hisab by email, export the month as a report or CSV and share the summary on WhatsApp.</p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></span></div><div class="row" data-s="up"><span class="n">05</span><h3>Safe updates</h3><p>New versions are built so the data already in your room stays exactly where it is.</p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span></div></div><div style="margin-top:50px" data-s="up"><a class="btn p" href="features.html">Explore every feature <svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section><section class="padS"><div class="wrap"><div class="stats" data-s="up"><div><b>1</b><span>shared ledger for the whole room</span></div><div><b>0</b><span>calculators needed at month end</span></div><div><b>2 taps</b><span>to mark a payment as settled</span></div><div><b>Soon</b><span>on Google Play, Free and Pro</span></div></div></div></section><section class="pad"><div class="wrap"><div class="sec-head c" data-s="up"><span class="eb">Compare</span><h2>Notebook and WhatsApp versus SplitLedger</h2><p class="lead">Most rooms already track money somehow. Here is why it keeps breaking, and what changes.</p></div><div class="cmp" data-s="zoom"><div class="h"></div><div class="h">Notes and chats</div><div class="h us">SplitLedger</div><div class="lab">Everyone sees the same numbers</div><div class="n"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Rarely</div><div class="us y"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Always</div><div class="lab">Fair share worked out automatically</div><div class="n"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Rarely</div><div class="us y"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Always</div><div class="lab">Complete history with dates</div><div class="n"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Rarely</div><div class="us y"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Always</div><div class="lab">Month-end summary to share</div><div class="n"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Rarely</div><div class="us y"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Always</div><div class="lab">Guests can view without an account</div><div class="n"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Rarely</div><div class="us y"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Always</div><div class="lab">Nothing gets lost or scrolled away</div><div class="n"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Rarely</div><div class="us y"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Always</div></div></div></section><section class="alt pad"><div class="wrap"><div class="sec-head c" data-s="up"><span class="eb">Plans</span><h2>Start with the demo, grow into Pro</h2><p class="lead">SplitLedger is not launching as a free-for-all. Here is how it will roll out, so you know exactly what to expect.</p></div><div class="plans"><div class="plan" data-s="left"><span class="tag">Free version</span><h3>Free on Google Play</h3><p>The first release on Google Play is a lighter version with fewer features, so you can run a real room and see how it feels.</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Room ledger and expense splitting</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Settle Up and balances</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Essential features, kept simple</span></li></ul></div><div class="plan pro" data-s="right"><span class="tag">Pro subscription</span><h3>Pro, coming after</h3><p>A paid subscription adds the extra, better features for rooms that want more control. Details and pricing will be announced before it opens.</p><ul class="ticks"><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Extra and more advanced features</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Everything in the Free version</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Priority for new updates</span></li></ul></div></div><p style="text-align:center;color:var(--mut);margin-top:30px" data-s="up">A demo is available right now. Want a look first? <a class="lime" href="download.html">See how to try it</a>.</p></div></section><section class="cta"><div class="wrap"><h2 data-s="zoom">Your next month-end can be the calmest one yet.</h2><p data-s="up" data-d="1">Try the demo today and be ready for the launch on Google Play. It only takes a minute to see how it feels.</p>
+<div class="acts" data-s="up" data-d="2"><a class="gp" href="download.html"><svg viewBox="0 0 24 24"><path d="M4 2.5v19l8.2-9.5z" fill="#00d1ff"/><path d="M4 2.5l12.6 7.2-4.4 2.3z" fill="#00f076"/><path d="M4 21.5l12.6-7.2-4.4-2.3z" fill="#ff3a44"/><path d="M16.6 9.7l3.6 2.1c.7.4.7 1.2 0 1.6l-3.6 2.1-4.4-2.3z" fill="#ffd400"/></svg><span><small>Coming soon on</small><b>Google Play</b></span></a><a class="btn" href="https://razaulmustafa000.github.io/SplitLedger/app.html" target="_blank" rel="noopener">Try the demo <svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="contact.html">Talk to us</a></div></div></section>
+</main>
+<footer>
+<div class="wrap">
+<div class="fnews">
+<div><h3>Be the first to know when SplitLedger goes live on Google Play.</h3><p>The launch is only days away. Follow us on Instagram and Facebook for the exact date, early tips and a first look at the Free version and the Pro subscription.</p></div>
+<div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn p" href="https://www.instagram.com/splitledger/" target="_blank" rel="noopener"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Follow on Instagram</a><a class="btn" href="https://www.facebook.com/profile.php?id=61597207001467" target="_blank" rel="noopener"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.4l.6-3.5H14V8.8c0-.2.1-.3.3-.3z"/></svg>Facebook page</a></div>
+</div>
+<div class="fcols">
+<div class="bl"><a href="index.html" class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#10150a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>SplitLedger</a><p>The shared expense ledger for roommates, families and friends. Log what you spend, split it fairly and settle up with a clear monthly summary.</p><a class="gp" href="download.html"><svg viewBox="0 0 24 24"><path d="M4 2.5v19l8.2-9.5z" fill="#00d1ff"/><path d="M4 2.5l12.6 7.2-4.4 2.3z" fill="#00f076"/><path d="M4 21.5l12.6-7.2-4.4-2.3z" fill="#ff3a44"/><path d="M16.6 9.7l3.6 2.1c.7.4.7 1.2 0 1.6l-3.6 2.1-4.4-2.3z" fill="#ffd400"/></svg><span><small>Coming soon on</small><b>Google Play</b></span></a>
+<div class="soc"><a href="https://www.instagram.com/splitledger/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a><a href="https://www.facebook.com/profile.php?id=61597207001467" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.4l.6-3.5H14V8.8c0-.2.1-.3.3-.3z"/></svg></a><a href="mailto:splitledger.app@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></a></div></div>
+<div><h4>Product</h4><a href="features.html">Features</a><a href="benefits.html">Benefits</a><a href="how-it-works.html">How it works</a><a href="use-cases.html">Use cases</a><a href="download.html">Download</a></div>
+<div><h4>Support</h4><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="contact.html">Report a bug</a><a href="contact.html">Suggest a feature</a><a href="https://razaulmustafa000.github.io/SplitLedger/app.html" target="_blank" rel="noopener">Open the demo</a></div>
+<div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="privacy.html#deletion">Data deletion</a><a href="privacy.html#contact">Privacy contact</a></div>
+<div><h4>Get in touch</h4><a href="mailto:splitledger.app@gmail.com">splitledger.app@gmail.com</a><p>Instagram @splitledger<br>Facebook: SplitLedger</p><p>Developed by Raza Ul Mustafa<br>Lahore, Pakistan</p></div>
+</div>
+<div class="giant" aria-hidden="true">SplitLedger</div>
+<div class="fbot"><span>&copy; 2026 SplitLedger. All rights reserved.</span><div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="contact.html">Contact</a></div></div>
+</div>
+</footer>
 <script src="main.js"></script>
 </body>
 </html>
