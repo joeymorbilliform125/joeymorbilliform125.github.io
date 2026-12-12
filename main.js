@@ -16,6 +16,7 @@ $$('.stm p').forEach(function(p){
 /* scrub elements */
 var items=$$('[data-s]'),words=$$('.stm'),stories=$$('.story'),sp=$('#sp');
 var spm=$('#spm'),spf=$('#spf'),spl=$('#spl');
+var pxs=$$('.hph .ph,.split .vis .ph,.fan .ph').filter(function(e){return!e.closest('.story')}),lastY=0,sv=0,mqa=null;
 var vh=innerHeight,vw=innerWidth,mob=vw<760,tick=0,t0=performance.now();
 function onResize(){vh=innerHeight;vw=innerWidth;mob=vw<760;req()}
 function req(){if(!tick){tick=1;requestAnimationFrame(frame)}}
@@ -63,9 +64,16 @@ function frame(){
     });
     s.style.opacity=ss(r.bottom/(vh*0.3));
   });
-  /* giant footer wordmark colour fill */
-  var gi=$('.giant');
-  if(gi){var rem=Math.max(0,dh-(y+vh));var pp=cl(1-rem/750,0,1);gi.style.setProperty('--p',(pp*128-10).toFixed(1))}
+  /* phone parallax / tilt */
+  pxs.forEach(function(e){
+    var r=e.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;
+    var c=((r.top+r.height/2)-vh/2)/vh;
+    e.style.transform='translateY('+(c*-34).toFixed(1)+'px) rotate('+(c*2.2).toFixed(2)+'deg)';
+  });
+  /* marquee speeds up with scroll velocity */
+  var vel=Math.abs(y-lastY);lastY=y;sv+=(Math.min(vel,60)/12-sv)*.15;
+  if(mqa){mqa.playbackRate=1+sv*1.6}
+  if(Math.abs(sv)>.02)req();
   /* stories */
   stories.forEach(function(s){
     if(vw<=960)return;
@@ -117,13 +125,50 @@ if(toc.length){
   },{passive:true});
 }
 
-/* contact form -> mailto */
+
+/* masked headline reveals (expo-out) */
+(function(){
+  var hs=$$('h1,h2').filter(function(h){return!h.closest('.stm')&&!h.children.length&&h.textContent.trim().length>0});
+  hs.forEach(function(h){
+    var i=0,out='';h.textContent.trim().split(/\s+/).forEach(function(w){out+='<span class="mw" style="--i:'+(i++)+'"><span>'+w+'</span></span> '});
+    h.innerHTML=out;h.classList.add('mwh');h.setAttribute('aria-label',h.textContent);
+  });
+  if(!('IntersectionObserver' in window)){hs.forEach(function(h){h.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.01});
+  hs.forEach(function(h){io.observe(h)});
+})();
+
+/* count-up numbers */
+(function(){
+  var ns=$$('.stats b').filter(function(b){return/^\d+[%+x]?$/.test(b.textContent.trim())});
+  ns.forEach(function(b){
+    var m=b.textContent.trim().match(/^(\d+)(.*)$/),to=+m[1],sf=m[2];if(to<2)return;
+    var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
+      var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,4);b.textContent=Math.round(to*e)+sf;if(k<1)requestAnimationFrame(s)})(t0)},{threshold:.6});
+    io.observe(b);
+  });
+})();
+
+/* marquee playback handle */
+(function(){var m=$('.mq div');if(m&&m.getAnimations){var a=m.getAnimations();if(a[0])mqa=a[0]}})();
+
+/* contact form -> email to the owner (FormSubmit, no account needed) */
 var fm=$('form.fm');
 if(fm)fm.addEventListener('submit',function(e){
   e.preventDefault();
-  var d=new FormData(fm),s=encodeURIComponent('['+d.get('type')+'] SplitLedger message from '+d.get('name'));
-  var b=encodeURIComponent(d.get('msg')+'\n\n'+d.get('name')+' ('+d.get('email')+')');
-  location.href='mailto:splitledger.app@gmail.com?subject='+s+'&body='+b;
+  var d=new FormData(fm),btn=$('button',fm),old=btn.innerHTML;
+  var old2=$$('.ok,.er',fm);old2.forEach(function(n){n.remove()});
+  btn.disabled=true;btn.textContent='Sending...';
+  var body={name:d.get('name'),email:d.get('email'),topic:d.get('type'),message:d.get('msg'),page:location.href,
+    _subject:'[SplitLedger] '+d.get('type')+' from '+d.get('name'),_replyto:d.get('email'),_template:'table',_captcha:'false',_honey:''};
+  fetch('https://formsubmit.co/ajax/splitledger.app@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+  .then(function(r){return r.json()}).then(function(r){
+    if(r.success==='true'||r.success===true){fm.reset();btn.disabled=false;btn.innerHTML=old;var o=document.createElement('div');o.className='ok';o.textContent='Thank you, '+body.name+'! Your message reached us. We will reply to '+body.email+' soon.';fm.appendChild(o)}
+    else throw 0;
+  }).catch(function(){
+    btn.disabled=false;btn.innerHTML=old;var o=document.createElement('div');o.className='er';
+    o.innerHTML='Could not send right now. Please email us directly at <a class="tl" href="mailto:splitledger.app@gmail.com">splitledger.app@gmail.com</a>.';fm.appendChild(o);
+  });
 });
 
 addEventListener('scroll',req,{passive:true});addEventListener('resize',onResize);
