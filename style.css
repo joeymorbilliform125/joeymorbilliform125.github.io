@@ -356,3 +356,74 @@ footer{background:#080a06;border-top:1px solid var(--line);position:relative;ove
 .fnews .btn svg{width:18px;height:18px}
 .giant{font-size:clamp(56px,14.2vw,188px);padding-bottom:.2em;line-height:.85}
 .fcols .soc a svg{fill:none}
+
+/* ===== v3: fit one screen, phone frame, problem/solution, statement, giant fill ===== */
+.ph{--w:clamp(170px,26vh,300px);aspect-ratio:624/1446;border-radius:calc(var(--w)*.15);border:calc(var(--w)*.035) solid #232c19;background:#000}
+.ph.l{--w:clamp(180px,30vh,340px)}
+.ph.s{--w:clamp(150px,22vh,240px)}
+.ph img{object-fit:fill}
+.hero{height:100vh;height:100svh;min-height:600px;padding:90px 0 24px}
+.hero h1{font-size:clamp(28px,min(3.6vw,5.4vh),54px);line-height:1.1}
+.hero .lead{font-size:clamp(15px,2.4vh,19px);margin-top:14px}
+.hero .acts{margin-top:22px}.hero .mini{margin-top:18px}
+.hph{min-height:0}
+.hph .ph{--w:clamp(190px,33vh,340px)}
+.hph .ph.b{--w:clamp(140px,23vh,240px)}
+.story .stack{--sw:clamp(180px,34vh,320px);width:var(--sw)}
+.story .stack .ph{--w:var(--sw)}
+.split{padding:40px 0;min-height:calc(100svh - 110px)}
+.fan{height:clamp(380px,68vh,660px)}
+.fan .ph{--w:clamp(150px,25vh,260px)}
+.fan .ph:nth-child(2){--w:clamp(170px,31vh,310px);z-index:2}
+.fan .ph:nth-child(1){translate:calc(var(--w)*-.9) 3vh;rotate:-8deg}
+.fan .ph:nth-child(3){translate:calc(var(--w)*.9) 3vh;rotate:8deg}
+.rl .row{padding:28px 0}
+.stm{min-height:100vh;min-height:100svh;display:flex;align-items:center;text-align:center;padding:70px 0}
+.stm h2{font-size:clamp(30px,3.8vw,56px);max-width:900px;margin:0 auto 28px}
+.stm p{font-size:clamp(17px,1.5vw,21px);font-weight:500;line-height:1.7;max-width:800px;letter-spacing:0;color:var(--tx)}
+.stm .w{margin-right:.28em}
+/* problem / solution */
+.psl{display:grid;gap:0;border-top:1px solid var(--line)}
+.pr{display:grid;grid-template-columns:1fr 70px 1fr;gap:20px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+.pr span{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.pr svg{width:18px;height:18px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pb span{color:#e0645c}.pb svg{stroke:#e0645c}
+.pn span{color:var(--lime)}.pn svg{stroke:var(--lime)}
+.pb p{color:var(--mut);font-size:18px}
+.pn p{color:var(--tx);font-size:18px;font-weight:600}
+.pa{display:grid;place-items:center}
+.pa svg{width:34px;height:34px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pn{border-left:2px solid var(--lime);padding-left:26px}
+/* giant wordmark colour fill on scroll */
+.giant{--p:-15;background:linear-gradient(90deg,#b8f03e calc(var(--p)*1% - 14%),rgba(184,240,62,0) calc(var(--p)*1%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-text-stroke:1.5px #3a4a24}
+a.tl{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.fcols .bl p a.tl{padding:0}
+@media(max-width:960px){
+ .ph,.ph.l{--w:230px}.ph.s{--w:200px}
+ .hero{height:100vh;height:100svh;min-height:0;padding:80px 0 0;align-items:stretch}
+ .hgrid{height:100%;grid-template-rows:auto 1fr;gap:12px;align-content:start}
+ .hero h1{font-size:clamp(24px,6.6vw,32px)}
+ .hero .lead{font-size:15px;margin-top:10px}
+ .hero .mini{display:none}
+ .hero .acts{margin-top:14px;gap:10px}
+ .hero .acts .btn,.hero .acts .gp{padding:9px 16px;font-size:14px}
+ .hero .acts .gp svg{width:24px;height:24px}.hero .acts .gp b{font-size:16px}
+ .hph{align-self:end;overflow:hidden;align-items:flex-start;margin:0;min-height:0}
+ .hph .ph{--w:210px;margin-top:4px}
+ .hero .eb{margin-bottom:10px;font-size:11px}
+ .split{min-height:0;padding:36px 0}
+ .story .stack{--sw:230px}
+ .stm{min-height:0}
+ .pr{grid-template-columns:1fr;gap:10px}.pa{display:none}
+ .pn{padding-left:18px}
+ .fan .ph{--w:140px}.fan .ph:nth-child(2){--w:170px}
+ .fan .ph:nth-child(1){translate:-105px 20px}.fan .ph:nth-child(3){translate:105px 20px}
+ .fan{height:420px}
+}
+@media(max-width:960px){
+ .hero{padding-top:92px}
+ .hero .eb{display:none}
+ .hgrid{display:flex;flex-direction:column;gap:12px}
+ .hgrid>div:first-child{flex:none}
+ .hph{flex:1 1 0;min-height:0;overflow:hidden;align-self:stretch;justify-content:center}
+}

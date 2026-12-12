@@ -63,6 +63,9 @@ function frame(){
     });
     s.style.opacity=ss(r.bottom/(vh*0.3));
   });
+  /* giant footer wordmark colour fill */
+  var gi=$('.giant');
+  if(gi){var rem=Math.max(0,dh-(y+vh));var pp=cl(1-rem/750,0,1);gi.style.setProperty('--p',(pp*128-10).toFixed(1))}
   /* stories */
   stories.forEach(function(s){
     if(vw<=960)return;
@@ -73,8 +76,8 @@ function frame(){
     var imgs=$$('.stack .ph',s);
     imgs.forEach(function(im,i){
       if(i===0)return;
-      im.style.opacity=ss(cl((f-(i-0.35))/0.35,0,1)).toFixed(3);
-      im.style.scale=(0.96+0.04*ss(cl((f-(i-0.35))/0.35,0,1))).toFixed(3);
+      im.style.opacity=ss(cl((f-(i-0.22))/0.22,0,1)).toFixed(3);
+      im.style.scale=(0.96+0.04*ss(cl((f-(i-0.22))/0.22,0,1))).toFixed(3);
     });
     /* fill line goes to the centre of the active step, in order */
     var fill=$('.fill',s),tr=$('.track',s);
